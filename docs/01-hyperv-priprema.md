@@ -99,7 +99,7 @@ Virtual Switch povezuje virtualne mašine s mrežom.
 
 ### Opcija A: Default Switch (najbrži početak)
 
-Hyper-V najčešće automatski kreira `Default Switch`, koji VM-ovima daje pristup internetu putem NAT-a. Za početni lab to je sasvim dovoljno.
+Hyper-V najčešće automatski kreira `Default Switch`, koji VM-ovima daje pristup internetu putem NAT-a. Za brzo testiranje je dovoljan, ali IP adresa VM-a se može promijeniti nakon restarta, pa **nije pogodan za Wazuh manager** (agenti i FortiGate šalju logove na fiksnu adresu).
 
 ### Opcija B: External Switch (preporučeno za lab s agentima)
 

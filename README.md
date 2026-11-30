@@ -36,13 +36,14 @@ Vodiči se objavljuju postepeno, nakon testiranja konfiguracija u laboratorijsko
 
 | # | Vodič | Status |
 |:---:|:---|:---:|
-| 01 | Instalacija Wazuha na Hyper-V | 🟡 U izradi |
-| 02 | Wazuh arhitektura i komponente | 🟡 Planirano |
-| 03 | Windows Agent Deployment | 🟡 Planirano |
-| 04 | Masovna instalacija putem GPO-a i skripti | 🟡 Planirano |
-| 05 | FortiGate integracija | 🟡 Planirano |
-| 06 | Active Response | 🟡 Planirano |
-| 07 | Discord Alerting | 🟡 Planirano |
+| 01 | Priprema Hyper-V okruženja | 🟢 Objavljeno |
+| 02 | Instalacija CentOS Stream 10 na Hyper-V | 🟢 Objavljeno |
+| 03 | Wazuh arhitektura i instalacija komponenti | 🟡 U izradi |
+| 04 | Windows Agent Deployment | 🟡 Planirano |
+| 05 | Masovna instalacija putem GPO-a i skripti | 🟡 Planirano |
+| 06 | FortiGate integracija | 🟡 Planirano |
+| 07 | Active Response | 🟡 Planirano |
+| 08 | Discord Alerting | 🟡 Planirano |
 
 Statusi će se ažurirati kako budu objavljivani testirani vodiči.
 
