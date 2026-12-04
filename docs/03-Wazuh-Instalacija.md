@@ -62,15 +62,54 @@ Pravila za lozinku:
 - dozvoljeni znakovi: `A-Z`, `a-z`, `0-9`, `.`, `,`, `_`, `+`, `:`, `@`, `%`, `^`, `=`, `~`, `-`
 - mora sadržavati barem jedno veliko slovo, jedno malo slovo, jednu cifru i jedan simbol
 
-Možeš ih izabrati sam ili pokrenuti funkciju za generisanje.
+Lozinke možeš izabrati sam ili ih generisati sljedećom funkcijom.
+
+> ⚠️ 📌 Funkciju i komande ispod zalijepi u **istu shell sesiju** (root), jedno za drugim.
+
+**Korak 1: funkcija za generisanje lozinke**
+
+```bash
+wazuh_generate_password() {
+    local password
+    while :; do
+        password=$(LC_ALL=C tr -dc 'A-Za-z0-9.,_+:@%^=~-' < /dev/urandom | head -c 32)
+        [[ $password =~ [A-Z] && $password =~ [a-z] && $password =~ [0-9] && $password =~ [.,_+:@%^=~-] ]] && break
+    done
+    printf '%s\n' "$password"
+}
+```
+
+**Korak 2: kreiranje fajla `credentials.env` sa pet lozinki**
+
+```bash
+install -m 0600 /dev/null credentials.env
+cat > credentials.env <<EOF
+WAZUH_INDEXER_ADMIN_PASSWORD="$(wazuh_generate_password)"
+WAZUH_INDEXER_KIBANASERVER_PASSWORD="$(wazuh_generate_password)"
+WAZUH_INDEXER_MANAGER_PASSWORD="$(wazuh_generate_password)"
+WAZUH_MANAGER_API_PASSWORD="$(wazuh_generate_password)"
+WAZUH_MANAGER_WUI_PASSWORD="$(wazuh_generate_password)"
+EOF
+```
 
 > ℹ️ `credentials.env` čuva lozinke pet zadanih korisnika. Na Wazuh dashboard se prijavljuješ kao `admin` koristeći `WAZUH_INDEXER_ADMIN_PASSWORD`. Više o namjeni svakog korisnika: [Password management](https://documentation.wazuh.com/5.0-rc/user-manual/user-administration/password-management.html).
 
 ### 3.2 Kopiranje lozinki indexera
 
-Kopiraj lozinke Wazuh indexera iz `credentials.env` u `/etc/wazuh-indexer/local.env` na ovom čvoru.
+Kopiraj lozinke Wazuh indexera iz `credentials.env` u `/etc/wazuh-indexer/local.env` na ovom čvoru. Sljedeće komande kreiraju direktorij i fajl sa potrebnim dozvolama, a zatim kopiraju samo kredencijale indexera:
 
-**Provjera:** `/etc/wazuh-indexer/local.env` ima dozvole `0600` i sadrži tri `WAZUH_INDEXER_*` varijable.
+```bash
+install -d -m 0750 /etc/wazuh-indexer
+install -m 0600 /dev/null /etc/wazuh-indexer/local.env
+grep '^WAZUH_INDEXER_' credentials.env > /etc/wazuh-indexer/local.env
+```
+
+**Provjera:** `/etc/wazuh-indexer/local.env` ima dozvole `0600` i sadrži tri `WAZUH_INDEXER_*` varijable:
+
+```bash
+ls -la /etc/wazuh-indexer/local.env
+cat /etc/wazuh-indexer/local.env
+```
 
 > ⚠️ Zadrži `credentials.env` u radnom direktoriju dok se instalacija ne završi. To je jedini fajl koji sadrži svih pet lozinki.
 
@@ -136,9 +175,16 @@ network.host: 172.23.108.63
 nano /etc/wazuh-indexer/jvm.options
 ```
 
-Postavi veličinu JVM heap memorije. Preporučena vrijednost je polovina sistemskog RAM-a (npr. `-Xms4g` i `-Xmx4g` za 8 GB RAM-a).
+Postavi veličinu JVM heap memorije. Preporučena vrijednost je polovina sistemskog RAM-a (npr. `-Xms4g` i `-Xmx4g` za 8 GB RAM-a):
+
+```text
+-Xms4g
+-Xmx4g
+```
 
 > ⚠️ Vrijednosti `-Xms` i `-Xmx` moraju biti jednake kako bi se izbjegla degradacija performansi usljed promjene veličine heap-a tokom rada.
+
+> 📌 Napomena iz dokumentacije: ako na istom serveru rade i manager i dashboard (all-in-one), koristi četvrtinu RAM-a, npr. `-Xms2g` i `-Xmx2g` za 8 GB RAM-a. Sa 1 GB (podrazumijevana vrijednost) dashboard može pasti pri prvom pokretanju sa greškom `circuit_breaking_exception`.
 
 ### 5.3 Pokretanje servisa
 
@@ -234,7 +280,7 @@ Očekivani izlaz:
 
 Wazuh manager prikuplja i analizira podatke koje šalju agenti, upravlja konfiguracijom i pravilima te prosljeđuje događaje na Wazuh indexer. Može se instalirati kao samostalni čvor ili u klasteru (master i worker čvorovi).
 
-> ⚠️ Prije instalacije managera, Wazuh indexer mora biti instaliran i inicijalizovan (stanje `GREEN` na `172.23.108.63`).
+> ⚠️ Svaku komandu pokreći kao `root` iz istog radnog direktorija. Prije instalacije managera, Wazuh indexer mora biti instaliran i inicijalizovan (stanje `GREEN` na `172.23.108.63`).
 
 ### 7.1 Dodavanje Wazuh YUM repozitorija (ako već nije dodan)
 
@@ -245,13 +291,25 @@ rpm --import https://packages-staging.xdrsiem.wazuh.info/key/GPG-KEY-WAZUH && \
 echo -e '[wazuh]\ngpgcheck=1\ngpgkey=https://packages-staging.xdrsiem.wazuh.info/key/GPG-KEY-WAZUH\nenabled=1\nname=EL-$releasever - Wazuh\nbaseurl=https://packages-staging.xdrsiem.wazuh.info/pre-release/5.x/yum/\nprotect=1' | tee /etc/yum.repos.d/wazuh.repo
 ```
 
-### 7.2 Instalacija paketa `wazuh-manager`
+### 7.2 📌 Lozinke za Wazuh manager API (prije instalacije paketa)
+
+Pošto je ovo all-in-one server, paket managera sam preuzima lozinku i certifikate indexera iz `/etc/wazuh-indexer/export`. Prije instalacije paketa treba postaviti samo dvije lozinke za Wazuh manager API. Pokreni u radnom direktoriju u kojem je `credentials.env`:
+
+```bash
+install -d -m 0750 /etc/wazuh-manager
+install -m 0600 /dev/null /etc/wazuh-manager/local.env
+grep -E '^(WAZUH_MANAGER_API_PASSWORD|WAZUH_MANAGER_WUI_PASSWORD)=' credentials.env > /etc/wazuh-manager/local.env
+```
+
+> ⚠️ Bez ovih lozinki paket managera generiše vlastite, pa vrijednosti iz `credentials.env` ne rade.
+
+### 7.3 Instalacija paketa `wazuh-manager`
 
 ```bash
 yum -y install wazuh-manager-5.0.0-1
 ```
 
-### 7.3 All-in-one napomena (certifikati)
+### 7.4 All-in-one napomena (certifikati)
 
 > 💡 Ako si na all-in-one postavci na `172.23.108.63` i preskočio `wazuh-certs-tool.sh -A`: provjeri koje certifikate i kredencijale je paket/okruženje već kreiralo, ili generiši potrebne certifikate za manager tako da `root-ca.pem` bude usklađen sa Wazuh indexerom.
 
@@ -264,13 +322,40 @@ ls -la /etc/wazuh-indexer/certs
 openssl verify -CAfile /etc/wazuh-indexer/ca/root-ca.pem /etc/wazuh-indexer/certs/indexer.pem
 ```
 
-### 7.4 Konfiguracija managera
+### 7.5 Konfiguracija managera
 
-Fajl: `/etc/wazuh-manager/wazuh-manager.conf`
+```bash
+nano /etc/wazuh-manager/wazuh-manager.conf
+```
 
-U konfiguraciji podesi konekciju prema Wazuh indexeru na adresi `172.23.108.63` (port `9200`), uključujući HTTPS i putanje do CA/klijentskih certifikata (blok `<indexer>`).
+U konfiguraciji podesi konekciju prema Wazuh indexeru na adresi `172.23.108.63` (port `9200`), uključujući HTTPS i putanje do CA/klijentskih certifikata.
 
-### 7.5 Pokretanje Wazuh managera
+📌 Podrazumijevani `<indexer>` blok je:
+
+```xml
+<indexer>
+  <hosts>
+    <host>https://127.0.0.1:9200</host>
+  </hosts>
+  <ssl>
+    <certificate_authorities>
+      <ca>/etc/wazuh-manager/certs/indexer-ca.pem</ca>
+    </certificate_authorities>
+    <certificate>/etc/wazuh-manager/certs/indexer-connector.pem</certificate>
+    <key>/etc/wazuh-manager/certs/indexer-connector-key.pem</key>
+  </ssl>
+</indexer>
+```
+
+Zamijeni samo vrijednost u `<host>` (putanje u `<ssl>` bloku već pokazuju na prave fajlove):
+
+```xml
+<host>https://172.23.108.63:9200</host>
+```
+
+> ℹ️ Ovo je potrebno jer je u koraku 5.1 `network.host` postavljen na `172.23.108.63`. Da je ostalo podrazumijevano, ovaj korak bi se preskočio.
+
+### 7.6 Pokretanje Wazuh managera
 
 Paket manager niti omogućava niti pokreće. Prvo pokretanje obično traje nekoliko sekundi, a systemd javlja grešku nakon tri minute.
 
@@ -285,7 +370,7 @@ Provjeri status. Izlaz treba prikazati `Active: active (running)`:
 systemctl status wazuh-manager
 ```
 
-### 7.6 Provjera dostupnosti indexera u logovima
+### 7.7 Provjera dostupnosti indexera u logovima
 
 Provjeri zadnji status veze prema Wazuh indexeru:
 
@@ -301,9 +386,20 @@ Očekivani izlaz (ako ne ispiše, sačekaj minutu pa probaj ponovo):
 
 > ⚠️ Ako ispiše `No configured indexer host is currently reachable`, provjeri `<indexer>` blok u konfiguraciji managera i da li ovaj host može pristupiti portu `9200/TCP` indexera (npr. `172.23.108.63`).
 
-### 7.7 Provjera klaster porta (samo ako se koristi manager klaster)
+> 📌 Ako se manager ne pokrene, pokreni provjeru kredencijala i pročitaj greške u logu:
+>
+> ```bash
+> /var/wazuh-manager/bin/wazuh-manager-resolve-credentials --check
+> grep -E 'MISSING|INVALID|UNSAFE' /var/wazuh-manager/logs/wazuh-manager.log | tail
+> ```
 
-Na master čvoru Wazuh manager klastera provjeri da servis osluškuje na klaster portu `1516`.
+### 7.8 Provjera klaster porta (samo ako se koristi manager klaster)
+
+Na master čvoru Wazuh manager klastera provjeri da servis osluškuje na klaster portu `1516`:
+
+```bash
+ss -tlnp | grep 1516
+```
 
 **Provjera:** izlaz prikazuje adresu koju si postavio u `<bind_addr>`. Ako nema izlaza, provjeri `/var/wazuh-manager/logs/cluster.log`.
 
@@ -346,7 +442,9 @@ Complete!
 
 > ⚠️ Prije otvaranja dashboarda preko IP adrese potrebno je uraditi sljedeće.
 
-Fajl: `/etc/wazuh-dashboard/opensearch_dashboards.yml`
+```bash
+nano /etc/wazuh-dashboard/opensearch_dashboards.yml
+```
 
 Upiši IP adresu servera (u ovom slučaju `172.23.108.63`):
 
@@ -429,6 +527,7 @@ Nakon ovog vodiča imamo:
 ## 📚 Službeni izvori
 
 - [Wazuh dokumentacija – Wazuh indexer, step-by-step](https://documentation.wazuh.com/5.0-rc/installation-guide/wazuh-indexer/step-by-step.html)
+- [Wazuh dokumentacija – Wazuh manager, step-by-step](https://documentation.wazuh.com/5.0-rc/installation-guide/wazuh-manager/step-by-step.html)
 - [Wazuh dokumentacija – Password management](https://documentation.wazuh.com/5.0-rc/user-manual/user-administration/password-management.html)
 
 **🛡️ Wazuh BA – Uči. Implementiraj. Testiraj. Zaštiti.**
