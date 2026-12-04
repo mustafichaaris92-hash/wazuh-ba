@@ -528,6 +528,7 @@ Nakon ovog vodiča imamo:
 
 - [Wazuh dokumentacija – Wazuh indexer, step-by-step](https://documentation.wazuh.com/5.0-rc/installation-guide/wazuh-indexer/step-by-step.html)
 - [Wazuh dokumentacija – Wazuh manager, step-by-step](https://documentation.wazuh.com/5.0-rc/installation-guide/wazuh-manager/step-by-step.html)
+- [Wazuh dokumentacija – Wazuh dashboard, step-by-step]https://documentation.wazuh.com/5.0-rc/installation-guide/wazuh-dashboard/step-by-step.html
 - [Wazuh dokumentacija – Password management](https://documentation.wazuh.com/5.0-rc/user-manual/user-administration/password-management.html)
 
 **🛡️ Wazuh BA – Uči. Implementiraj. Testiraj. Zaštiti.**
