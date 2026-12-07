@@ -95,6 +95,9 @@ Kreiraj token za `172.23.108.63`, s rokom od 24 sata i najviše 5 prijava, i spr
   --address 172.23.108.63 --ttl 24h --max-uses 5 \
   --description "Windows agenti, lab" > /root/wazuh-token.txt)
 ```
+> 💡 Tekst iza `--description` upiši po želji (npr. `"Windows agenti, lab"` ili `"Serveri DMZ"`). Opis se vidi u listi tokena i pomaže da znaš čemu koji token služi.
+> > 💡 Za novi token koristi drugo ime fajla (npr. `/root/wazuh-token2.txt`), inače se `wazuh-token.txt` prepiše i stari token je izgubljen. Ako stari token više ne treba, opozovi ga (`--revoke-enrollment-token <TOKEN_ID>` ili u dashboardu pod **Enrollment tokens**) i možeš obrisati i njegov fajl (`rm -f /root/wazuh-token.txt`).
+
 
 Na ekranu se prikazuju detalji tokena, a sam token ide samo u fajl:
 
