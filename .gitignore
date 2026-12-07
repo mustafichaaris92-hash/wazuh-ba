@@ -70,6 +70,9 @@ env/
 secrets/
 credentials/
 private/
+*token*.txt
+wazuh-token*
+enrollment_tokens.json
 
 # API keys and local configuration
 config.local.*

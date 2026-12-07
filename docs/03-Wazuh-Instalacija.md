@@ -521,7 +521,7 @@ Nakon ovog vodiča imamo:
 - Instaliran i inicijalizovan Wazuh indexer (`GREEN` klaster).
 - Instaliran Wazuh manager povezan na indexer.
 - Instaliran Wazuh dashboard dostupan na `https://172.23.108.63`.
-
+➡️ **Sljedeći korak:** Vodič 04 – Enrollment token za Wazuh agente.
 ---
 
 ## 📚 Službeni izvori
