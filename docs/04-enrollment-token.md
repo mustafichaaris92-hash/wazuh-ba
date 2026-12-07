@@ -68,26 +68,20 @@ firewall-cmd --list-ports
 Token se može kreirati samo za adresu koja se nalazi u certifikatu agent listenera managera (Subject Alternative Name). Za bilo koju drugu adresu manager odbija token greškom `9025`.
 
 ```bash
-openssl x509 -in /var/wazuh-manager/etc/certs/remoted.pem -noout -ext subjectAltName
+openssl x509 -in /etc/wazuh-manager/certs/remoted.pem -noout -ext subjectAltName
 ```
 
-> 💡 Ako fajl ne postoji na toj putanji, probaj putanju iz službene dokumentacije:
->
-> ```bash
-> openssl x509 -in /etc/wazuh-manager/certs/remoted.pem -noout -ext subjectAltName
-> ```
-
-Primjer izlaza:
+Primjer izlaza (lab server iz Vodiča 03):
 
 ```text
 X509v3 Subject Alternative Name:
-    IP Address:172.23.108.63, DNS:wazuh-centos-10, DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1
+    DNS:linux, DNS:linux.local, IP Address:172.23.108.63, DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1
 ```
 
-Iz liste izaberi adresu koju **endpointi mogu razriješiti i dosegnuti**:
+Iz liste izaberi adresu koju **endpointi mogu razriješiti i dosegnuti**. U ovom primjeru to je `172.23.108.63`:
 
 - IP adresa managera radi, ali token prestaje važiti ako se IP promijeni.
-- DNS ime je bolje ako ga agenti mogu razriješiti (interni DNS).
+- DNS ime je bolje samo ako ga agenti mogu razriješiti (interni DNS). Imena poput `linux` ili `linux.local` su ime hosta i agenti ih obično ne mogu razriješiti.
 - **Nikad** ne koristi `localhost`, `127.0.0.1` ili `::1`, jer bi svaki agent pokušao da se spoji sam na sebe.
 
 ---
