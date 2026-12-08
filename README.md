@@ -40,7 +40,7 @@ Vodiči se objavljuju postepeno, nakon testiranja konfiguracija u laboratorijsko
 | 02 | Instalacija CentOS Stream 10 na Hyper-V | 🟢 Objavljeno |
 | 03 | Wazuh arhitektura i instalacija komponenti | 🟢 Objavljeno |
 | 04 | Enrollment token za Wazuh agente | 🟢 Objavljeno |
-| 05 | Windows Agent Deployment | 🟡 U izradi |
+| 05 | Windows Agent Deployment | 🟢 Objavljeno |
 | 06 | Masovna instalacija putem GPO-a i skripti | 🟡 Planirano |
 | 07 | FortiGate integracija | 🟡 Planirano |
 | 08 | Active Response | 🟡 Planirano |
