@@ -25,7 +25,7 @@ Fokus je na praktičnoj implementaciji Wazuha i njegovoj integraciji s postojeć
 | 🏗️ Arhitektura i instalacija | Wazuh arhitektura, Hyper-V, virtualne mašine i optimizacija resursa |
 | 💻 Agent Deployment | Instalacija i povezivanje Windows i Linux agenata |
 | ⚙️ Automatizacija | Deployment putem PowerShell skripti i Active Directory GPO-a |
-| 🌐 Mrežna integracija | FortiGate firewall, Syslog i centralizacija logova |
+| 🌐 Mrežna integracija | FortiGate firewall, switchevi, Syslog i centralizacija logova |
 | 🔒 Active Response | Automatsko reagovanje i blokiranje detektovanih prijetnji |
 | 🔔 Alerting | Discord integracija i obavještenja o sigurnosnim događajima |
 | 📊 Analitika | Threat Hunting, Security Monitoring i optimizacija sistema |
@@ -34,6 +34,8 @@ Fokus je na praktičnoj implementaciji Wazuha i njegovoj integraciji s postojeć
 
 Vodiči se objavljuju postepeno, nakon testiranja konfiguracija u laboratorijskom okruženju.
 
+Glavni vodiči su numerisani i nalaze se u folderu [`docs/`](docs/). Praktični primjeri koji se nadovezuju na glavne vodiče nalaze se u podfolderima (vidi niže).
+
 | # | Vodič | Status |
 |:---:|:---|:---:|
 | 01 | Priprema Hyper-V okruženja | 🟢 Objavljeno |
@@ -41,11 +43,21 @@ Vodiči se objavljuju postepeno, nakon testiranja konfiguracija u laboratorijsko
 | 03 | Wazuh arhitektura i instalacija komponenti | 🟢 Objavljeno |
 | 04 | Enrollment token za Wazuh agente | 🟢 Objavljeno |
 | 05 | Windows Agent Deployment | 🟢 Objavljeno |
-| 06 | Masovna instalacija putem GPO-a i skripti | 🟡 Planirano |
-| 07 | FortiGate integracija | 🟡 Planirano |
-| 08 | Active Response | 🟡 Planirano |
-| 09 | Discord Alerting | 🟡 Planirano |
+| 06 | [Discord Alerting](docs/06-discord-alerting.md) | 🟢 Objavljeno |
+| 07 | Masovna instalacija putem GPO-a i skripti | 🟡 Planirano |
+| 08 | FortiGate integracija | 🟡 Planirano |
+| 09 | Active Response | 🟡 Planirano |
+
 Statusi će se ažurirati kako budu objavljivani testirani vodiči.
+
+### 🧪 Praktični primjeri: managed switchevi (upravljivi switchevi)
+
+Folder [`docs/managed-switches/`](docs/managed-switches/) sadrži zasebnu seriju vodiča koja prati jedan cjelovit primjer: kako logove sa managed (upravljivog) mrežnog switcha (primjer: Omada switch) poslati u Wazuh, dekodirati ih i napraviti pravila za prijave. Serija ima vlastitu numeraciju, a preduslov je urađena instalacija i prijava agenta (vodiči 03 do 05). Obavijest u Discord za te događaje opisana je u [vodiču 06](docs/06-discord-alerting.md).
+
+| # | Vodič | Sadržaj | Status |
+|:---:|:---|:---|:---:|
+| 01 | [Slanje logova sa switcha u Wazuh](docs/managed-switches/01-syslog-sa-switcha-u-wazuh.md) | Syslog sa switcha, rsyslog, logrotate i Wazuh agent (`localfile`) | 🟢 Objavljeno |
+| 02 | [Dekoder i pravila za login na switchu](docs/managed-switches/02-dekoder-i-pravila.md) | Custom dekoder i pravila za uspješnu i neuspješnu prijavu, Log test | 🟢 Objavljeno |
 
 ## 🎯 Kome je projekat namijenjen?
 
