@@ -282,9 +282,7 @@ sed -i "s/^enabled=1/enabled=0/" /etc/yum.repos.d/wazuh.repo
 grep '^enabled' /etc/yum.repos.d/wazuh.repo
 ```
 
-3. Sigurno sačuvaj backup CA direktorija (sadrže privatne ključeve): `/etc/wazuh-indexer/ca`, `/etc/wazuh-manager/ca` i `/etc/wazuh-dashboard/ca`. Nikad ih ne stavljaj u Git.
-
-4. Napravi Hyper-V checkpoint čiste instalacije.
+3. Napravi Hyper-V checkpoint čiste instalacije.
 
 ---
 
