@@ -1,5 +1,7 @@
 # 🛡️ Vodič 01: Priprema Hyper-V okruženja
 
+[🏠 Početna](../README.md) · [02 CentOS ➡️](02-centos-stream-10-instalacija.md) <!-- nav -->
+
 ### Provjera hardvera, uključivanje Hyper-V i kreiranje Virtual Switcha
 
 | Stavka | Vrijednost |
@@ -131,3 +133,7 @@ Nakon ovog vodiča imamo:
 - [Microsoft Learn – Hyper-V system requirements](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/reference/hyper-v-requirements)
 
 **🛡️ Wazuh BA – Uči. Implementiraj. Testiraj. Zaštiti.**
+
+---
+
+[🏠 Početna](../README.md) · [02 CentOS ➡️](02-centos-stream-10-instalacija.md) <!-- nav -->

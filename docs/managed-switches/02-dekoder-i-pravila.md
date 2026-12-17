@@ -1,5 +1,7 @@
 # 🛡️ Managed switches 02: Dekoder i pravila za login na switchu
 
+[🏠 Početna](../../README.md) · [⬅️ Switch 01 Syslog](01-syslog-sa-switcha-u-wazuh.md) · [06 Discord ➡️](../06-discord-alerting.md) <!-- nav -->
+
 ### Custom dekoder switch-dated-syslog i pravila za uspješnu i neuspješnu prijavu
 
 | Stavka | Vrijednost |
@@ -262,3 +264,8 @@ Nakon ovog vodiča imamo:
 - [Wazuh dokumentacija (5.0-rc)](https://documentation.wazuh.com/5.0-rc/)
 
 **🛡️ Wazuh BA – Uči. Implementiraj. Testiraj. Zaštiti.**
+
+
+---
+
+[🏠 Početna](../../README.md) · [⬅️ Switch 01 Syslog](01-syslog-sa-switcha-u-wazuh.md) · [06 Discord ➡️](../06-discord-alerting.md) <!-- nav -->

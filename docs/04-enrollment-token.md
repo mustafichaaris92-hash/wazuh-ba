@@ -1,5 +1,7 @@
 # 🛡️ Vodič 04: Enrollment token za Wazuh agente
 
+[🏠 Početna](../README.md) · [⬅️ 03 Wazuh](03-Wazuh-Instalacija.md) · [05 Windows agent ➡️](05-windows-agent-deployment.md) <!-- nav -->
+
 ### Kreiranje, provjera i upravljanje enrollment tokenima (CLI i dashboard)
 
 | Stavka | Vrijednost |
@@ -239,3 +241,8 @@ Nakon ovog vodiča imamo:
 - [Wazuh dokumentacija – Enrollment troubleshooting](https://documentation.wazuh.com/5.0-rc/user-manual/agent/agent-enrollment/troubleshooting.html)
 
 **🛡️ Wazuh BA – Uči. Implementiraj. Testiraj. Zaštiti.**
+
+
+---
+
+[🏠 Početna](../README.md) · [⬅️ 03 Wazuh](03-Wazuh-Instalacija.md) · [05 Windows agent ➡️](05-windows-agent-deployment.md) <!-- nav -->

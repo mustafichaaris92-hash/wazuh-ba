@@ -1,5 +1,7 @@
 # 🛡️ Managed switches 01: Slanje logova sa switcha u Wazuh
 
+[🏠 Početna](../../README.md) · [Switch 02 Dekoder i pravila ➡️](02-dekoder-i-pravila.md) <!-- nav -->
+
 ### Syslog sa switcha, rsyslog na serveru i Wazuh agent koji čita fajlove
 
 | Stavka | Vrijednost |
@@ -259,3 +261,8 @@ Nakon ovog vodiča imamo:
 - [Wazuh dokumentacija – Wazuh agent (5.0-rc)](https://documentation.wazuh.com/5.0-rc/installation-guide/wazuh-agent/index.html)
 
 **🛡️ Wazuh BA – Uči. Implementiraj. Testiraj. Zaštiti.**
+
+
+---
+
+[🏠 Početna](../../README.md) · [Switch 02 Dekoder i pravila ➡️](02-dekoder-i-pravila.md) <!-- nav -->

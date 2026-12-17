@@ -38,11 +38,11 @@ Glavni vodiči su numerisani i nalaze se u folderu [`docs/`](docs/). Praktični 
 
 | # | Vodič | Status |
 |:---:|:---|:---:|
-| 01 | Priprema Hyper-V okruženja | 🟢 Objavljeno |
-| 02 | Instalacija CentOS Stream 10 na Hyper-V | 🟢 Objavljeno |
-| 03 | Wazuh arhitektura i instalacija komponenti | 🟢 Testirano na 5.0.0 |
-| 04 | Enrollment token za Wazuh agente | 🟢 Testirano na RC2 |
-| 05 | Windows Agent Deployment | 🟢 Testirano na RC2 |
+| 01 | [Priprema Hyper-V okruženja](docs/01-hyperv-priprema.md) | 🟢 Objavljeno |
+| 02 | [Instalacija CentOS Stream 10 na Hyper-V](docs/02-centos-stream-10-instalacija.md) | 🟢 Objavljeno |
+| 03 | [Wazuh arhitektura i instalacija komponenti](docs/03-Wazuh-Instalacija.md) | 🟢 Testirano na 5.0.0 |
+| 04 | [Enrollment token za Wazuh agente](docs/04-enrollment-token.md) | 🟢 Testirano na RC2 |
+| 05 | [Windows Agent Deployment](docs/05-windows-agent-deployment.md) | 🟢 Testirano na RC2 |
 | 06 | [Discord Alerting](docs/06-discord-alerting.md) | 🟢 Testirano na RC2 |
 | 07 | Masovna instalacija putem GPO-a i skripti | 🟡 Planirano |
 | 08 | FortiGate integracija | 🟡 Planirano |

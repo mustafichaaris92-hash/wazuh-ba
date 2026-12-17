@@ -1,5 +1,7 @@
 # 🛡️ Vodič 06: Discord Alerting
 
+[🏠 Početna](../README.md) · [⬅️ 05 Windows agent](05-windows-agent-deployment.md) <!-- nav -->
+
 ### Notification channel i Alerting monitori: obavijesti o sigurnosnim događajima u Discord
 
 | Stavka | Vrijednost |
@@ -246,3 +248,8 @@ Nakon ovog vodiča imamo:
 - [Discord – Intro to Webhooks](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks)
 
 **🛡️ Wazuh BA – Uči. Implementiraj. Testiraj. Zaštiti.**
+
+
+---
+
+[🏠 Početna](../README.md) · [⬅️ 05 Windows agent](05-windows-agent-deployment.md) <!-- nav -->

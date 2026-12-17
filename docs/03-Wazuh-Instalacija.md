@@ -1,5 +1,7 @@
 # 🛡️ Vodič 03: Instalacija Wazuh 5.0 – All-in-One
 
+[🏠 Početna](../README.md) · [⬅️ 02 CentOS](02-centos-stream-10-instalacija.md) · [04 Token ➡️](04-enrollment-token.md) <!-- nav -->
+
 ### Instalacija Wazuh indexera, managera i dashboarda na jedan server
 
 | Stavka | Vrijednost |
@@ -307,3 +309,7 @@ Nakon ovog vodiča imamo:
 - [Password management](https://documentation.wazuh.com/current/user-manual/user-administration/password-management.html)
 
 **🛡️ Wazuh BA – Uči. Implementiraj. Testiraj. Zaštiti.**
+
+---
+
+[🏠 Početna](../README.md) · [⬅️ 02 CentOS](02-centos-stream-10-instalacija.md) · [04 Token ➡️](04-enrollment-token.md) <!-- nav -->

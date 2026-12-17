@@ -1,5 +1,7 @@
 # 🛡️ Vodič 02: Instalacija CentOS Stream 10 na Hyper-V
 
+[🏠 Početna](../README.md) · [⬅️ 01 Hyper-V](01-hyperv-priprema.md) · [03 Wazuh ➡️](03-Wazuh-Instalacija.md) <!-- nav -->
+
 ### Kreiranje virtualne mašine i osnovna konfiguracija sistema
 
 | Stavka | Vrijednost |
@@ -137,3 +139,7 @@ Imamo funkcionalnu VM `WAZUH-CENTOS-10` s ažuriranim CentOS Stream 10 sistemom.
 - [CentOS Stream 10 Release Notes](https://www.centos.org/centos10/)
 
 **🛡️ Wazuh BA – Uči. Implementiraj. Testiraj. Zaštiti.**
+
+---
+
+[🏠 Početna](../README.md) · [⬅️ 01 Hyper-V](01-hyperv-priprema.md) · [03 Wazuh ➡️](03-Wazuh-Instalacija.md) <!-- nav -->
