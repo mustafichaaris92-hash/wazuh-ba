@@ -11,6 +11,10 @@
 | **Prethodni vodič** | [Managed switches 01 – Slanje logova sa switcha](01-syslog-sa-switcha-u-wazuh.md) |
 | **Sljedeći vodič** | [Vodič 06 – Discord Alerting](../06-discord-alerting.md) |
 
+<!-- rc2 -->
+>  **Napomena (RC2):** ovaj vodic je raden na pre-release verziji Wazuh 5.0 i jos nije provjeren na stabilnoj 5.0.0. Komande, putanje i izgled dashboarda mogu se razlikovati. Na 5.0.0 koristi pakete iz stabilnog izdanja.
+<!-- /rc2 -->
+
 ---
 
 ## 🎯 Cilj vodiča

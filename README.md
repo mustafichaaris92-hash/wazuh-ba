@@ -40,10 +40,10 @@ Glavni vodiči su numerisani i nalaze se u folderu [`docs/`](docs/). Praktični 
 |:---:|:---|:---:|
 | 01 | Priprema Hyper-V okruženja | 🟢 Objavljeno |
 | 02 | Instalacija CentOS Stream 10 na Hyper-V | 🟢 Objavljeno |
-| 03 | Wazuh arhitektura i instalacija komponenti | 🟢 Objavljeno |
-| 04 | Enrollment token za Wazuh agente | 🟢 Objavljeno |
-| 05 | Windows Agent Deployment | 🟢 Objavljeno |
-| 06 | [Discord Alerting](docs/06-discord-alerting.md) | 🟢 Objavljeno |
+| 03 | Wazuh arhitektura i instalacija komponenti | 🟢 Testirano na 5.0.0 |
+| 04 | Enrollment token za Wazuh agente | 🟢 Testirano na RC2 |
+| 05 | Windows Agent Deployment | 🟢 Testirano na RC2 |
+| 06 | [Discord Alerting](docs/06-discord-alerting.md) | 🟢 Testirano na RC2 |
 | 07 | Masovna instalacija putem GPO-a i skripti | 🟡 Planirano |
 | 08 | FortiGate integracija | 🟡 Planirano |
 | 09 | Active Response | 🟡 Planirano |
@@ -56,8 +56,8 @@ Folder [`docs/managed-switches/`](docs/managed-switches/) sadrži zasebnu seriju
 
 | # | Vodič | Sadržaj | Status |
 |:---:|:---|:---|:---:|
-| 01 | [Slanje logova sa switcha u Wazuh](docs/managed-switches/01-syslog-sa-switcha-u-wazuh.md) | Syslog sa switcha, rsyslog, logrotate i Wazuh agent (`localfile`) | 🟢 Objavljeno |
-| 02 | [Dekoder i pravila za login na switchu](docs/managed-switches/02-dekoder-i-pravila.md) | Custom dekoder i pravila za uspješnu i neuspješnu prijavu, Log test | 🟢 Objavljeno |
+| 01 | [Slanje logova sa switcha u Wazuh](docs/managed-switches/01-syslog-sa-switcha-u-wazuh.md) | Syslog sa switcha, rsyslog, logrotate i Wazuh agent (`localfile`) | 🟢 Testirano na RC2 |
+| 02 | [Dekoder i pravila za login na switchu](docs/managed-switches/02-dekoder-i-pravila.md) | Custom dekoder i pravila za uspješnu i neuspješnu prijavu, Log test | 🟢 Testirano na RC2 |
 
 ## 🎯 Kome je projekat namijenjen?
 

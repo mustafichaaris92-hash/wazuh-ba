@@ -12,6 +12,10 @@
 | **Preduslov** | [Vodič 04 – Enrollment token](../04-enrollment-token.md) (agent mora biti prijavljen na manager) |
 | **Sljedeći vodič** | [Managed switches 02 – Dekoder i pravila](02-dekoder-i-pravila.md) |
 
+<!-- rc2 -->
+>  **Napomena (RC2):** ovaj vodic je raden na pre-release verziji Wazuh 5.0 i jos nije provjeren na stabilnoj 5.0.0. Komande, putanje i izgled dashboarda mogu se razlikovati. Na 5.0.0 koristi pakete iz stabilnog izdanja.
+<!-- /rc2 -->
+
 ---
 
 ## 🎯 Cilj vodiča
