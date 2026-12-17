@@ -11,8 +11,8 @@
 | **Platforma** | Wazuh 5.0 RC2 (Notifications i Alerting u dashboardu) |
 | **Server** | `172.23.108.63` |
 | **Primjer u vodiču** | Prijava na switch (uspješna i neuspješna), logovi iz [Managed switches 01](managed-switches/01-syslog-sa-switcha-u-wazuh.md) i [02](managed-switches/02-dekoder-i-pravila.md) |
-| **Prethodni vodič** | 05 – Windows Agent Deployment |
-| **Sljedeći vodič** | 07 – Masovna instalacija putem GPO-a i skripti |
+| **Prethodni vodič** | [05 – Windows Agent Deployment](05-windows-agent-deployment.md) |
+| **Sljedeći vodič** | 07 – Masovna instalacija putem GPO-a i skripti (planirano) |
 
 <!-- rc2 -->
 >  **Napomena (RC2):** ovaj vodic je raden na pre-release verziji Wazuh 5.0 i jos nije provjeren na stabilnoj 5.0.0. Komande, putanje i izgled dashboarda mogu se razlikovati. Na 5.0.0 koristi pakete iz stabilnog izdanja.
@@ -238,7 +238,7 @@ Nakon ovog vodiča imamo:
 - dva monitora (uspješan i neuspješan login) koja rade svake minute,
 - zelene i crvene obavijesti s imenom korisnika, vremenom i switchem.
 
-➡️ **Sljedeći korak:** Vodič 07 – Masovna instalacija putem GPO-a i skripti.
+➡️ **Sljedeći korak:** 07 – Masovna instalacija putem GPO-a i skripti (planirano)
 
 ---
 

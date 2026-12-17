@@ -11,7 +11,8 @@
 | **Platforma** | CentOS Stream 10 (Hyper-V) |
 | **Server** | `172.23.108.63` (primjer, zamijeni svojom adresom) |
 | **Verzija** | `5.0.0` (stabilna) |
-| **Prethodni vodič** | 02 – Instalacija CentOS Stream 10 |
+| **Prethodni vodič** | [02 – Instalacija CentOS Stream 10](02-centos-stream-10-instalacija.md) |
+| **Sljedeći vodič** | [04 – Enrollment token za Wazuh agente](04-enrollment-token.md) |
 
 ---
 
@@ -296,7 +297,7 @@ Nakon ovog vodiča imamo:
 - Wazuh manager povezan na indexer,
 - Wazuh dashboard dostupan na `https://172.23.108.63`.
 
-➡️ **Sljedeći korak:** Vodič 04 – Enrollment token za Wazuh agente.
+➡️ **Sljedeći korak:** [04 – Enrollment token za Wazuh agente](04-enrollment-token.md)
 
 ---
 

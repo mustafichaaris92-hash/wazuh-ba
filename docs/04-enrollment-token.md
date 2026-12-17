@@ -11,8 +11,8 @@
 | **Platforma** | CentOS Stream 10 (Hyper-V) |
 | **Server** | `172.23.108.63` |
 | **Verzija** | `5.0.0-1` (RC) |
-| **Prethodni vodič** | 03 – Instalacija Wazuh 5.0 (RC) – All-in-One |
-| **Sljedeći vodič** | 05 – Windows Agent Deployment |
+| **Prethodni vodič** | [03 – Instalacija Wazuh 5.0 – All-in-One](03-Wazuh-Instalacija.md) |
+| **Sljedeći vodič** | [05 – Windows Agent Deployment](05-windows-agent-deployment.md) |
 
 <!-- rc2 -->
 >  **Napomena (RC2):** ovaj vodic je raden na pre-release verziji Wazuh 5.0 i jos nije provjeren na stabilnoj 5.0.0. Komande, putanje i izgled dashboarda mogu se razlikovati. Na 5.0.0 koristi pakete iz stabilnog izdanja.
@@ -230,7 +230,7 @@ Nakon ovog vodiča imamo:
 - Kreiran enrollment token s ograničenim rokom i brojem upotreba.
 - Znanje kako token provjeriti, opozvati i očistiti, iz CLI-ja ili dashboarda.
 
-➡️ **Sljedeći korak:** Vodič 05 – Windows Agent Deployment.
+➡️ **Sljedeći korak:** [05 – Windows Agent Deployment](05-windows-agent-deployment.md)
 
 ---
 

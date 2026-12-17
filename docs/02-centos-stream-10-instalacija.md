@@ -10,7 +10,8 @@
 | **Kategorija** | Installation / Virtualization |
 | **Platforma** | Microsoft Hyper-V |
 | **Operativni sistem** | CentOS Stream 10 |
-| **Preduslov** | Vodič 01 – Priprema Hyper-V okruženja |
+| **Prethodni vodič** | [01 – Priprema Hyper-V okruženja](01-hyperv-priprema.md) |
+| **Sljedeći vodič** | [03 – Instalacija Wazuh 5.0 – All-in-One](03-Wazuh-Instalacija.md) |
 
 ---
 
@@ -128,7 +129,7 @@ Potvrdi da:
 
 Imamo funkcionalnu VM `WAZUH-CENTOS-10` s ažuriranim CentOS Stream 10 sistemom.
 
-➡️ **Sljedeći korak:** Vodič 03 – Wazuh arhitektura i instalacija komponenti.
+➡️ **Sljedeći korak:** [03 – Instalacija Wazuh 5.0 – All-in-One](03-Wazuh-Instalacija.md)
 
 ---
 

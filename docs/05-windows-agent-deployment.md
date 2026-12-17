@@ -11,8 +11,8 @@
 | **Platforma** | Windows 10/11, Windows Server |
 | **Server** | `172.23.108.63` |
 | **Verzija** | `5.0.0` (RC2) |
-| **Prethodni vodič** | 04 – Enrollment token za Wazuh agente |
-| **Sljedeći vodič** | 07 – Masovna instalacija putem GPO-a i skripti |
+| **Prethodni vodič** | [04 – Enrollment token za Wazuh agente](04-enrollment-token.md) |
+| **Sljedeći vodič** | [06 – Discord Alerting](06-discord-alerting.md) |
 
 <!-- rc2 -->
 >  **Napomena (RC2):** ovaj vodic je raden na pre-release verziji Wazuh 5.0 i jos nije provjeren na stabilnoj 5.0.0. Komande, putanje i izgled dashboarda mogu se razlikovati. Na 5.0.0 koristi pakete iz stabilnog izdanja.
@@ -24,7 +24,7 @@
 
 Instaliramo Wazuh agent na jedan Windows računar, prijavljujemo ga na manager enrollment tokenom iz Vodiča 04 i provjeravamo da je agent `active` u Wazuh dashboardu. Sve radimo kroz grafički interfejs (GUI).
 
-> 💡 Za instalaciju na više računara (tiha instalacija, skripte, GPO) pogledaj **Vodič 07**.
+> 💡 Za instalaciju na više računara (tiha instalacija, skripte, GPO) pogledaj **Vodič 07** (planirano).
 
 > 🖼️ **Vodič sadrži slike.** Ključni koraci su prikazani screenshotima iz lab okruženja (enrollment u aplikaciji Wazuh Agent i provjera u dashboardu). Sve slike se nalaze u folderu [`images/05-windows-agent-deployment/`](images/05-windows-agent-deployment/). Slike su iz testnog okruženja, pa podaci na njima nisu zamagljeni. Prikazani token je nakon snimanja opozvan i ne može se koristiti.
 
@@ -157,7 +157,7 @@ Nakon ovog vodiča imamo:
 
 > 🧹 Kada završiš prijavu svih planiranih agenata, opozovi token i obriši fajl s tokenom na manageru (Vodič 04, korak 6).
 
-➡️ **Sljedeći korak:** Vodič 07 – Masovna instalacija putem GPO-a i skripti.
+➡️ **Sljedeći korak:** [06 – Discord Alerting](06-discord-alerting.md)
 
 ---
 

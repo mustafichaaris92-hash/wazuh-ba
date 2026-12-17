@@ -9,7 +9,7 @@
 | **Projekat** | Wazuh BA |
 | **Kategorija** | Installation / Virtualization |
 | **Platforma** | Microsoft Hyper-V |
-| **Sljedeći vodič** | 02 – Instalacija CentOS Stream 10 |
+| **Sljedeći vodič** | [02 – Instalacija CentOS Stream 10](02-centos-stream-10-instalacija.md) |
 
 ---
 
@@ -17,7 +17,7 @@
 
 Pripremamo Windows host za rad s virtualnim mašinama. Nakon ovog vodiča imat ćemo aktivan Hyper-V i Virtual Switch, spremne za kreiranje VM-a u sljedećem vodiču.
 
-> 💡 Ako već imaš funkcionalan Hyper-V i Virtual Switch, preskoči na **Vodič 02**.
+> 💡 Ako već imaš funkcionalan Hyper-V i Virtual Switch, preskoči na [**Vodič 02**](02-centos-stream-10-instalacija.md).
 
 ## 📖 Šta je Hyper-V?
 
@@ -123,7 +123,7 @@ Nakon ovog vodiča imamo:
 - Aktivan Hyper-V.
 - Funkcionalan Virtual Switch.
 
-➡️ **Sljedeći korak:** Vodič 02 – Instalacija CentOS Stream 10 na Hyper-V.
+➡️ **Sljedeći korak:** [02 – Instalacija CentOS Stream 10](02-centos-stream-10-instalacija.md)
 
 ---
 
